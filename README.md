@@ -1,39 +1,28 @@
 # Pokédex — Shiny Check
 
-A lightweight Pokédex that searches the [PokéAPI](https://pokeapi.co/) and displays a Pokémon's standard sprite and first listed ability, with an option to view its shiny sprite.
+A lightweight browser-based Pokédex that uses [PokéAPI](https://pokeapi.co/) to look up Pokémon and view their regular and shiny sprites.
 
 ## Features
-
 - Search by Pokémon name or Pokédex ID.
-- Retrieve Pokémon data from the public PokéAPI.
-- Display the Pokémon's name, default sprite and first ability.
-- Open a modal to view the corresponding shiny sprite.
+- Retrieve Pokémon data from PokéAPI.
+- Display the standard sprite and the first listed ability.
+- Open a modal to view the Pokémon's shiny sprite.
 
-## Tech stack
-
-- HTML5
-- CSS3
+## Built with
+- HTML5 and CSS3
 - Vanilla JavaScript
 - Bootstrap 4
-- jQuery and Popper.js
-- [PokéAPI](https://pokeapi.co/)
+- PokéAPI
 
 ## Run locally
-
-No package installation or build step is required.
+No build step or package installation is required.
 
 1. Clone this repository.
-2. Start a local static server from the project directory:
+2. Open `index.html` in a browser.
+3. Search for a Pokémon by name or ID.
 
-   ```bash
-   python -m http.server 8000
-   ```
-
-3. Open [http://localhost:8000](http://localhost:8000).
-4. Enter a Pokémon name or ID and submit the search.
-
-The application uses the public PokéAPI and does not require an API key. An internet connection is needed to retrieve Pokémon data and load the external Bootstrap, jQuery and Popper.js resources.
+An internet connection is required to retrieve Pokémon data and API resources.
 
 ---
 
-[GitHub profile](https://github.com/mojial)
+Created by [mojial](https://github.com/mojial).
