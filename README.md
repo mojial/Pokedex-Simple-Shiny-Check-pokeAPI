@@ -1,45 +1,39 @@
 # Pokédex — Shiny Check
 
-A small browser-based Pokédex that uses the [PokéAPI](https://pokeapi.co/) to search for a Pokémon and display its standard and shiny sprites.
-
-The project focuses on consuming a public REST API with **vanilla JavaScript**, HTML and CSS.
+A lightweight Pokédex that searches the [PokéAPI](https://pokeapi.co/) and displays a Pokémon's standard sprite and first listed ability, with an option to view its shiny sprite.
 
 ## Features
 
-- Search for a Pokémon by name or Pokédex identifier.
-- Retrieve Pokémon data from PokéAPI.
-- Display the Pokémon's standard sprite.
-- Open a modal to view its shiny sprite.
-- Show an ability from the returned Pokémon data.
+- Search by Pokémon name or Pokédex ID.
+- Retrieve Pokémon data from the public PokéAPI.
+- Display the Pokémon's name, default sprite and first ability.
+- Open a modal to view the corresponding shiny sprite.
 
 ## Tech stack
 
-- JavaScript (vanilla)
 - HTML5
 - CSS3
+- Vanilla JavaScript
 - Bootstrap 4
+- jQuery and Popper.js
 - [PokéAPI](https://pokeapi.co/)
 
 ## Run locally
 
-No build step is required.
+No package installation or build step is required.
 
 1. Clone this repository.
-2. Open `index.html` in a browser. For the most reliable local development experience, serve the folder with a simple local HTTP server.
-3. Enter a Pokémon name or ID and submit the search.
+2. Start a local static server from the project directory:
 
-## Project structure
+   ```bash
+   python -m http.server 8000
+   ```
 
-- `index.html` — page structure and search form.
-- `main.js` — API request and DOM interactions.
-- `estilos.css` — custom styles.
+3. Open [http://localhost:8000](http://localhost:8000).
+4. Enter a Pokémon name or ID and submit the search.
 
-## Possible improvements
-
-- Add loading and API error states.
-- Improve input validation and accessibility.
-- Avoid registering modal event listeners repeatedly after each search.
+The application uses the public PokéAPI and does not require an API key. An internet connection is needed to retrieve Pokémon data and load the external Bootstrap, jQuery and Popper.js resources.
 
 ---
 
-Developed by [mojial](https://github.com/mojial).
+[GitHub profile](https://github.com/mojial)
