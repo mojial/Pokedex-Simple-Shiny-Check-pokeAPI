@@ -1,41 +1,64 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pokemon API</title>
-    <!-- Enlace a Bootstrap CSS -->
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
-    <link rel="stylesheet" href="estilos.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta Pokémon por nombre o número y comprueba su sprite variocolor con datos de PokéAPI.">
+  <meta name="theme-color" content="#101827">
+  <title>Pokédex · Shiny Check</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+  <script src="main.js" defer></script>
 </head>
 <body>
-<form>
-    <input type="text" placeholder="Escribe un pokemon">
-    <button type="submit">Buscar Pokemon</button>
-</form>
-<div class="container mt-4">
-    <div class="card" style="width: 18rem;">
-        <img src="https://courses.cs.washington.edu/courses/cse154/cp/19su/cp2/dragon-pearl/img/pokeball.png" class="card-img-top" alt="Descripción de la imagen">
-        <div class="card-body">
-            <h5 class="card-title"></h5>
-            <p class="card-text"></p>
-            <a href="#" class="btn btn-primary">Ver Pokemon</a>
-        </div>
-    </div>
-</div>
+  <main class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Pokédex, inicio"><span class="brand-mark" aria-hidden="true">◉</span> POKÉDEX<span class="brand-light"> / SHINY CHECK</span></a>
+      <span class="api-label"><span class="status-dot" aria-hidden="true"></span> DATA FROM POKÉAPI</span>
+    </header>
 
-<div class="modal">
-    <div class="modal-content">
-        <span class="close-button">×</span>
-        <h2>Ventana modal</h2>
-        <p>Esto es el texto de la ventana</p>
-    </div>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">YOUR NEXT DISCOVERY</p>
+      <h1 id="page-title">Find your Pokémon<span>.</span></h1>
+      <p class="hero-copy">Busca por nombre o número de Pokédex y descubre si su versión variocolor está disponible.</p>
 
-<!-- Enlace a Bootstrap JS y Popper.js (necesarios para algunas funcionalidades de Bootstrap) -->
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-<script src="main.js"></script>
+      <form id="search-form" class="search-form" role="search">
+        <label class="sr-only" for="pokemon-search">Nombre o número de Pokémon</label>
+        <input id="pokemon-search" name="pokemon" type="search" placeholder="Ej. Pikachu o 25" autocomplete="off" required>
+        <button id="search-button" type="submit"><span>Buscar</span><span aria-hidden="true">↗</span></button>
+      </form>
+      <p class="search-hint">Prueba con un nombre en inglés o un número de la Pokédex nacional.</p>
+    </section>
+
+    <p id="feedback" class="feedback" role="status" aria-live="polite">Escribe un Pokémon para empezar.</p>
+
+    <section id="pokemon-card" class="pokemon-card" aria-label="Resultado de búsqueda" hidden>
+      <div class="pokemon-art">
+        <span class="art-label">NORMAL FORM</span>
+        <img id="pokemon-image" src="" alt="">
+      </div>
+      <div class="pokemon-info">
+        <p class="eyebrow" id="pokemon-number">N.º ---</p>
+        <h2 id="pokemon-name">Pokémon</h2>
+        <div class="detail-row"><span>Habilidad</span><strong id="pokemon-ability">—</strong></div>
+        <button id="shiny-button" class="shiny-button" type="button">Ver versión shiny <span aria-hidden="true">✦</span></button>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>Proyecto personal · Vanilla JavaScript</span>
+      <a href="https://pokeapi.co/" target="_blank" rel="noreferrer">PokéAPI ↗</a>
+    </footer>
+  </main>
+
+  <dialog id="shiny-dialog" class="shiny-dialog" aria-labelledby="dialog-title">
+    <form method="dialog"><button class="dialog-close" aria-label="Cerrar ventana">×</button></form>
+    <p class="eyebrow">ALTERNATIVE FORM</p>
+    <h2 id="dialog-title">Shiny Pokémon</h2>
+    <img id="shiny-image" src="" alt="">
+    <p id="shiny-caption" class="dialog-caption"></p>
+  </dialog>
 </body>
 </html>
-
